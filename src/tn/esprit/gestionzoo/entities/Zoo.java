@@ -1,33 +1,35 @@
-
-package tn.esprit.gestionzoo.entities;
+package tn.esprit.gestionZoo.entities;
 
 public class Zoo {
-    protected final int nbrCage1 = 25; // max cages
-    protected String name;
-    protected  String city;
-    protected Animal[] animals;
-    protected int nbrAnimals = 0; // current animals
+    private static final int maxCages = 25;
+    private String name;
+    private String city;
+    private Animal[] animals;
+    private int nbrAnimals = 0;
 
-
+    // Default constructor
     public Zoo() {
-        animals = new Animal[nbrCage1];
+        animals = new Animal[maxCages];
+        this.name = "Unknown Zoo";
+        this.city = "Unknown City";
     }
 
+    // Constructor with parameters
     public Zoo(String name, String city) {
-        this.name=name; // contrôle ici
-        this.city = city;
-        animals = new Animal[nbrCage1];
+        setName(name);
+        setCity(city);
+        animals = new Animal[maxCages];
     }
 
-    // Getters & Setters
+    // Getter/Setter for name with validation
     public String getName() {
         return name;
     }
 
     public void setName(String name) {
-        if (name == null || name.isEmpty()) {
-            System.out.println(" You have to set a Name for the zoo it cannot be empty .");
-            this.name = "Empty Name";
+        if (name == null || name.trim().isEmpty()) {
+            System.out.println("Zoo name cannot be empty! Setting to 'Unknown Zoo'.");
+            this.name = "Unknown Zoo";
         } else {
             this.name = name;
         }
@@ -38,79 +40,42 @@ public class Zoo {
     }
 
     public void setCity(String city) {
-        this.city = city;
+        if (city == null || city.trim().isEmpty()) {
+            this.city = "Unknown City";
+        } else {
+            this.city = city;
+        }
     }
 
     public int getNbrAnimals() {
         return nbrAnimals;
     }
 
-    public int getNbrCage1() {
-        return nbrCage1;
-    }
-
+    // Add an animal to the zoo
     public boolean addAnimal(Animal animal) {
-        if (isZooFull()) {
-            System.out.println("tn.esprit.gestionzoo.entities.Zoo is full! Cannot add " + animal.getName());
+        if (nbrAnimals >= maxCages) {
+            System.out.println("The zoo is full, cannot add more animals!");
             return false;
         }
-        if (searchAnimal(animal) != -1) {
-            System.out.println(animal.getName() + " is already in the zoo!");
+        if (animal == null) {
+            System.out.println("Cannot add null animal!");
             return false;
         }
-        animals[nbrAnimals] = animal;
-        nbrAnimals++;
+        animals[nbrAnimals++] = animal;
+        System.out.println(animal.getName() + " added to the zoo.");
         return true;
     }
 
+    // Display all animals
     public void displayAnimals() {
-        System.out.println("Animals in " + name + " tn.esprit.gestionzoo.entities.Zoo:");
+        System.out.println("Animals in " + name + " (" + city + "):");
         for (int i = 0; i < nbrAnimals; i++) {
-            System.out.println("- " + animals[i]);
+            System.out.println(" - " + animals[i]);
         }
-    }
-
-    public void displayZoo() {
-        System.out.println("tn.esprit.gestionzoo.entities.Zoo name: " + name);
-        System.out.println("City: " + city);
-        System.out.println("Number of cages: " + nbrCage1);
-        System.out.println("Number of animals: " + nbrAnimals);
-    }
-
-    public int searchAnimal(Animal animal) {
-        if (animal == null) return -1;
-        for (int i = 0; i < nbrAnimals; i++) {
-            if (animals[i].equals(animal)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public boolean removeAnimal(Animal animal) {
-        int index = searchAnimal(animal);
-        if (index == -1) return false;
-
-        for (int i = index; i < nbrAnimals - 1; i++) {
-            animals[i] = animals[i + 1];
-        }
-        animals[nbrAnimals - 1] = null;
-        nbrAnimals--;
-        return true;
-    }
-
-    public boolean isZooFull() {
-        return nbrAnimals >= nbrCage1;
-    }
-
-    public static Zoo comparerZoo(Zoo z1, Zoo z2) {
-        if (z1.nbrAnimals > z2.nbrAnimals) return z1;
-        else if (z2.nbrAnimals > z1.nbrAnimals) return z2;
-        else return null;
     }
 
     @Override
     public String toString() {
-        return "tn.esprit.gestionzoo.entities.Zoo{name='" + name + "', city='" + city + "', nbrAnimals=" + nbrAnimals + "}";
+        return "Zoo{name='" + name + "', city='" + city + "', number of animals=" + nbrAnimals + "}";
     }
 }

@@ -1,52 +1,42 @@
-package tn.esprit.gestionzoo.main;
+package tn.esprit.gestionZoo.main;
 
-import tn.esprit.gestionzoo.entities.Animal;
-import tn.esprit.gestionzoo.entities.Zoo;
+import tn.esprit.gestionZoo.entities.*;
 
 public class ZooManagement {
     public static void main(String[] args) {
+
+        // Instruction 21: create default constructors
+        Aquatic aquatic1 = new Aquatic();
+        Terrestrial terrestrial1 = new Terrestrial();
+        Dolphin dolphin1 = new Dolphin();
+        Penguin penguin1 = new Penguin();
+
+        // Instruction 22: use parameterized constructors
+        Aquatic aquatic2 = new Aquatic("Fish", "Shark", 5, false, "Ocean");
+        Terrestrial terrestrial2 = new Terrestrial("Feline", "Lion", 10, true, 4);
+        Dolphin dolphin2 = new Dolphin("Mammal", "Dolphin", 8, true, "Sea", 25.5f);
+        Penguin penguin2 = new Penguin("Bird", "Penguin", 4, false, "Antarctica", 20.3f);
+
+        // Instruction 23: print toString() output
+        System.out.println(aquatic2);
+        System.out.println(terrestrial2);
+        System.out.println(dolphin2);
+        System.out.println(penguin2);
+
+        // Instruction 24: test swim() polymorphism
+        aquatic2.swim();   // Aquatic version
+        dolphin2.swim();   // Overridden Dolphin version
+        penguin2.swim();   // Inherited Aquatic version
         Zoo zoo1 = new Zoo("Belvédère", "Tunis");
-        Zoo zoo2 = new Zoo("Carthage", "Carthage");
+        zoo1.addAnimal(dolphin2);
+        zoo1.addAnimal(penguin2);
+        zoo1.addAnimal(terrestrial2);
 
-        Animal tiger = new Animal();
-        tiger.setName("simba");
-
-        Animal chat = new Animal();
-        chat.setName("hutchi");
-
-        Animal chien = new Animal();
-        chien.setName("hutch");
-
-        Animal giraffe = new Animal();
-        giraffe.setName("giraffe");
-
-        zoo1.addAnimal(tiger);
-        zoo1.addAnimal(chat);
-        zoo1.addAnimal(chien);
-        zoo1.addAnimal(giraffe);
-
-        zoo1.displayZoo();
+        System.out.println("\n=== Zoo Content ===");
         zoo1.displayAnimals();
 
-        int index = zoo1.searchAnimal(tiger);
-        System.out.println("Index of " + tiger.getName() + " in zoo1: " + index);
-
-        Animal rubbet = new Animal();
-        rubbet.setName("bunny");
-
-        int idx2 = zoo1.searchAnimal(rubbet);
-        System.out.println("Index of " + rubbet.getName() + " in zoo1: " + idx2);
-
-        boolean removed = zoo1.removeAnimal(chat);
-        System.out.println("Removed " + chat.getName() + ": " + removed);
-
-        zoo1.displayAnimals();
-
-        Zoo biggerZoo = Zoo.comparerZoo(zoo1, zoo2);
-        if (biggerZoo != null) {
-            System.out.println("Zoo with more animals: " + biggerZoo.getName());
-        } else {
-            System.out.println("Both zoos have the same number of animals.");
-        }
-    }
+        // Observation:
+        // - Dolphin overrides swim(), so it prints a specific message.
+        // - Aquatic and Penguin use the same version from Aquatic (inheritance).
+}
 }
