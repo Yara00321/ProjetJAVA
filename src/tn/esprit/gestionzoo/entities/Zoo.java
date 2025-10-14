@@ -1,64 +1,32 @@
-package tn.esprit.gestionZoo.entities;
+package tn.esprit.gestionzoo.entities;
+
+import tn.esprit.gestionZoo.entities.Animal;
 
 public class Zoo {
     private static final int maxCages = 25;
+    private static final int maxAquatic = 10;
+
     private String name;
     private String city;
     private Animal[] animals;
+    private Aquatic[] aquaticAnimals;
     private int nbrAnimals = 0;
+    private int nbrAquatic = 0;
 
-    // Default constructor
     public Zoo() {
         animals = new Animal[maxCages];
-        this.name = "Unknown Zoo";
-        this.city = "Unknown City";
+        aquaticAnimals = new Aquatic[maxAquatic];
     }
 
-    // Constructor with parameters
     public Zoo(String name, String city) {
-        setName(name);
-        setCity(city);
-        animals = new Animal[maxCages];
+        this();
+        this.name = name;
+        this.city = city;
     }
 
-    // Getter/Setter for name with validation
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            System.out.println("Zoo name cannot be empty! Setting to 'Unknown Zoo'.");
-            this.name = "Unknown Zoo";
-        } else {
-            this.name = name;
-        }
-    }
-
-    public String getCity() {
-        return city;
-    }
-
-    public void setCity(String city) {
-        if (city == null || city.trim().isEmpty()) {
-            this.city = "Unknown City";
-        } else {
-            this.city = city;
-        }
-    }
-
-    public int getNbrAnimals() {
-        return nbrAnimals;
-    }
-
-    // Add an animal to the zoo
     public boolean addAnimal(Animal animal) {
         if (nbrAnimals >= maxCages) {
-            System.out.println("The zoo is full, cannot add more animals!");
-            return false;
-        }
-        if (animal == null) {
-            System.out.println("Cannot add null animal!");
+            System.out.println("Zoo is full!");
             return false;
         }
         animals[nbrAnimals++] = animal;
@@ -66,16 +34,47 @@ public class Zoo {
         return true;
     }
 
-    // Display all animals
-    public void displayAnimals() {
-        System.out.println("Animals in " + name + " (" + city + "):");
-        for (int i = 0; i < nbrAnimals; i++) {
-            System.out.println(" - " + animals[i]);
+    // Instruction 26: Add aquatic animal
+    public void addAquaticAnimal(Aquatic aquatic) {
+        if (nbrAquatic >= maxAquatic) {
+            System.out.println("No more space for aquatic animals!");
+            return;
+        }
+        aquaticAnimals[nbrAquatic++] = aquatic;
+        System.out.println(aquatic.getName() + " added to aquatic animals.");
+    }
+
+    // Instruction 27: Show swim() for all aquatics
+    public void makeAquaticsSwim() {
+        System.out.println("All aquatic animals are swimming:");
+        for (int i = 0; i < nbrAquatic; i++) {
+            aquaticAnimals[i].swim();
         }
     }
 
-    @Override
-    public String toString() {
-        return "Zoo{name='" + name + "', city='" + city + "', number of animals=" + nbrAnimals + "}";
+    // Instruction 29: Max swimming depth among penguins
+    public float maxPenguinSwimmingDepth() {
+        float maxDepth = 0;
+        for (int i = 0; i < nbrAquatic; i++) {
+            if (aquaticAnimals[i] instanceof Penguin) {
+                Penguin p = (Penguin) aquaticAnimals[i];
+                if (p.getSwimmingDepth() > maxDepth) {
+                    maxDepth = p.getSwimmingDepth();
+                }
+            }
+        }
+        return maxDepth;
+    }
+
+    // Instruction 30: Display number of dolphins and penguins
+    public void displayNumberOfAquaticsByType() {
+        int countDolphins = 0;
+        int countPenguins = 0;
+        for (int i = 0; i < nbrAquatic; i++) {
+            if (aquaticAnimals[i] instanceof Dolphin) countDolphins++;
+            else if (aquaticAnimals[i] instanceof Penguin) countPenguins++;
+        }
+        System.out.println("Number of dolphins: " + countDolphins);
+        System.out.println("Number of penguins: " + countPenguins);
     }
 }

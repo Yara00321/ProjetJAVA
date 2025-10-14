@@ -1,4 +1,5 @@
-package tn.esprit.gestionZoo.entities;
+package tn.esprit.gestionzoo.entities;
+
 
 public class Dolphin extends Aquatic {
     private float swimmingSpeed;
@@ -17,11 +18,11 @@ public class Dolphin extends Aquatic {
 
     @Override
     public void swim() {
-        System.out.println("This dolphin is swimming.");
+        System.out.println(getName() + " the dolphin is swimming at speed " + swimmingSpeed + " km/h.");
     }
 
     @Override
     public String toString() {
-        return super.toString() + ", swimmingSpeed=" + swimmingSpeed;
-}
+        return super.toString() + ", swimmingSpeed=" + swimmingSpeed + "}";
+    }
 }
