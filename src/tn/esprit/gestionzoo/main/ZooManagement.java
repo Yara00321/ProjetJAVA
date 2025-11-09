@@ -1,32 +1,23 @@
 package tn.esprit.gestionzoo.main;
 
 import tn.esprit.gestionzoo.entities.*;
-import tn.esprit.gestionzoo.exceptions.*;
+import tn.esprit.gestionzoo.enums.Food;
 
 public class ZooManagement {
     public static void main(String[] args) {
-        Zoo zoo = new Zoo("Belvedere", "Tunis");
+        // Create aquatic and terrestrial animals
+        Penguin penguin = new Penguin("Bird", "Pingu", 3, false, "Antarctica", 30);
+        Dolphin dolphin = new Dolphin("Mammal", "Dolly", 6, true, "Sea", 20);
+        Terrestrial lion = new Terrestrial("Feline", "Simba", 5, true, 4);
 
-        try {
-            Animal a1 = new Animal("Feline", "Lion", 5, true);
-            zoo.addAnimal(a1);
+        // Test implemented interface methods
+        System.out.println("--- Feeding Aquatic animals ---");
+        penguin.eatMeat(Food.MEAT);
+        dolphin.eatMeat(Food.BOTH);
 
-            Animal a2 = new Animal("Bird", "Parrot", 2, false);
-            zoo.addAnimal(a2);
-
-            Animal a3 = new Animal("Reptile", "Snake", 4, false);
-            zoo.addAnimal(a3);
-
-            // Test ZooFullException
-            Animal a4 = new Animal("Fish", "Goldfish", 1, false);
-            zoo.addAnimal(a4); // should throw ZooFullException
-
-        } catch (InvalidAgeException e) {
-            System.out.println(" InvalidAgeException caught: " + e.getMessage());
-        } catch (ZooFullException e) {
-            System.out.println(" ZooFullException caught: " + e.getMessage());
-        }
-
-        zoo.displayAnimals();
+        System.out.println("\n--- Feeding Terrestrial animals ---");
+        lion.eatMeat(Food.MEAT);
+        lion.eatPlant(Food.PLANT);
+        lion.eatPlantAndMeat(Food.BOTH);
     }
 }

@@ -1,7 +1,5 @@
 package tn.esprit.gestionzoo.entities;
 
-
-
 public class Penguin extends Aquatic {
     private float swimmingDepth;
 
@@ -19,11 +17,6 @@ public class Penguin extends Aquatic {
 
     @Override
     public void swim() {
-        System.out.println(getName() + " the penguin is swimming at depth " + swimmingDepth + " meters.");
-    }
-
-    @Override
-    public String toString() {
-        return super.toString() + ", swimmingDepth=" + swimmingDepth + "}";
+        System.out.println(getName() + " the penguin swims at " + swimmingDepth + " meters.");
     }
 }

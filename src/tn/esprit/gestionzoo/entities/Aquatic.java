@@ -1,7 +1,9 @@
 package tn.esprit.gestionzoo.entities;
 
+import tn.esprit.gestionzoo.enums.Food;
+import tn.esprit.gestionzoo.interfaces.Carnivore;
 
-public abstract class Aquatic extends Animal { // abstract to force swim() redefinition
+public abstract class Aquatic extends Animal implements Carnivore<Food> {
     protected String habitat;
 
     public Aquatic() {
@@ -17,7 +19,6 @@ public abstract class Aquatic extends Animal { // abstract to force swim() redef
     public String getHabitat() { return habitat; }
     public void setHabitat(String habitat) { this.habitat = habitat; }
 
-    // Must be overridden in subclasses
     public abstract void swim();
 
     @Override
@@ -25,14 +26,12 @@ public abstract class Aquatic extends Animal { // abstract to force swim() redef
         return super.toString() + ", habitat='" + habitat + "'";
     }
 
-    // equals() redefined: same name, age, and habitat
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (!(obj instanceof Aquatic)) return false;
-        Aquatic other = (Aquatic) obj;
-        return this.getName().equals(other.getName())
-                && this.getAge() == other.getAge()
-                && this.habitat.equals(other.habitat);
+    public void eatMeat(Food meat) {
+        if (meat == Food.MEAT || meat == Food.BOTH) {
+            System.out.println(getName() + " (Aquatic) is eating meat.");
+        } else {
+            System.out.println(getName() + " cannot eat plants.");
+        }
     }
 }
