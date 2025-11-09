@@ -1,76 +1,39 @@
-package tn.esprit.gestionZoo.entities;
+package tn.esprit.gestionzoo.entities;
+
+import tn.esprit.gestionzoo.exceptions.InvalidAgeException;
 
 public class Animal {
     private String family;
     private String name;
     private int age;
     private boolean isMammal;
-    private static int nbrAnimals = 0; // total number of Animal objects
 
-    // Default constructor
-    public Animal() {
-        nbrAnimals++;
-    }
+    public Animal() {}
 
-    // Constructor with parameters
-    public Animal(String family, String name, int age, boolean isMammal) {
+    public Animal(String family, String name, int age, boolean isMammal) throws InvalidAgeException {
         this.family = family;
         this.name = name;
-        setAge(age);  // use setter to validate age
+        setAge(age);
         this.isMammal = isMammal;
-        nbrAnimals++;
     }
 
-    // Getters and setters
-    public int getAge() {
-        return age;
-    }
+    public int getAge() { return age; }
 
-    public void setAge(int age) {
+    public void setAge(int age) throws InvalidAgeException {
         if (age < 0) {
-            System.out.println("Age cannot be negative! Setting to 0.");
-            this.age = 0;
-        } else {
-            this.age = age;
+            throw new InvalidAgeException("Age cannot be negative for animal " + name);
         }
+        this.age = age;
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public void setName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            System.out.println("Animal name cannot be empty! Setting to 'Unknown'.");
-            this.name = "Unknown";
-        } else {
-            this.name = name;
-        }
-    }
+    public String getFamily() { return family; }
+    public void setFamily(String family) { this.family = family; }
 
-    public String getFamily() {
-        return family;
-    }
-
-    public void setFamily(String family) {
-        if (family == null || family.trim().isEmpty()) {
-            this.family = "Unknown";
-        } else {
-            this.family = family;
-        }
-    }
-
-    public boolean isMammal() {
-        return isMammal;
-    }
-
-    public void setMammal(boolean mammal) {
-        this.isMammal = mammal;
-    }
-
-    public static int getNbrAnimals() {
-        return nbrAnimals;
-    }
+    public boolean isMammal() { return isMammal; }
+    public void setMammal(boolean mammal) { isMammal = mammal; }
 
     @Override
     public String toString() {
