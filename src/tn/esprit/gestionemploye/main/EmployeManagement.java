@@ -1,7 +1,5 @@
 package tn.esprit.gestionemploye.main;
 
-package tn.esprit.gestionemploye.main;
-
 import tn.esprit.gestionemploye.entities.Employe;
 import tn.esprit.gestionemploye.services.SocieteArrayList;
 
@@ -10,7 +8,7 @@ public class EmployeManagement {
         SocieteArrayList societe = new SocieteArrayList();
 
         Employe e1 = new Employe(1, "Hadj", "Yara", "IT", 3);
-        Employe e2 = new Employe(2, "Amor", "Hatem", "Finance", 2);
+        Employe e2 = new Employe(2, "Amor", "random", "Finance", 2);
         Employe e3 = new Employe(3, "Smith", "John", "IT", 4);
         Employe e4 = new Employe(4, "Brown", "Sarah", "HR", 1);
 
